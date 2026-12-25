@@ -414,7 +414,7 @@ Builds are unsigned for now. The plan, decided 2026-11-03:
 
 ## Changelog
 
-### 1.1.1 — unreleased
+### 1.1.1 — 2026-12-25
 
 - Redline, Midnight and Blackout move up the theme list, after Amber; the Spectrum themes are last.
 - The Settings window, the installer and the Apps list say "Code Cascade", without the hyphen.
