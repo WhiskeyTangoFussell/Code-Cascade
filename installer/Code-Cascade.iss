@@ -19,9 +19,9 @@
 
 [Setup]
 AppId={{#Id}
-AppName=Code-Cascade
+AppName=Code Cascade
 AppVersion={#Version}
-AppVerName=Code-Cascade {#Version}
+AppVerName=Code Cascade {#Version}
 AppPublisher=WhiskeyTangoFussell
 AppPublisherURL=https://github.com/WhiskeyTangoFussell/Code-Cascade
 AppCopyright=Copyright © 2026 WhiskeyTangoFussell
@@ -42,7 +42,7 @@ RestartApplications=no
 LicenseFile=..\LICENSE
 SetupIconFile=..\assets\Code-Cascade.ico
 UninstallDisplayIcon={app}\Settings\CodeCascadeSettings.exe
-UninstallDisplayName=Code-Cascade
+UninstallDisplayName=Code Cascade
 WizardStyle=modern
 Compression=lzma2/ultra64
 SolidCompression=yes
@@ -50,8 +50,8 @@ OutputDir=..\dist
 OutputBaseFilename=Code-Cascade-{#Version}-setup
 
 [Messages]
-PrivilegesRequiredOverrideInstruction=Who should Code-Cascade be installed for?
-PrivilegesRequiredOverrideText1=Installing for everyone needs an administrator's approval, and keeps Code-Cascade in Windows' screen saver list even while another screen saver is selected.%n%nInstalling just for you needs no approval, but Windows only lists it while it's selected.
+PrivilegesRequiredOverrideInstruction=Who should Code Cascade be installed for?
+PrivilegesRequiredOverrideText1=Installing for everyone needs an administrator's approval, and keeps Code Cascade in Windows' screen saver list even while another screen saver is selected.%n%nInstalling just for you needs no approval, but Windows only lists it while it's selected.
 PrivilegesRequiredOverrideAllUsersRecommended=&Everyone on this PC (recommended)
 PrivilegesRequiredOverrideCurrentUser=Just &me
 
@@ -94,7 +94,7 @@ begin
   { Two copies would show up twice, and removing the shared one takes an administrator. }
   Result := IsAdminInstallMode or not RegKeyExists(HKLM64, UninstallKey);
   if not Result then
-    SuppressibleMsgBox('Code-Cascade is already installed for everyone on this PC.' + #13#10#13#10 +
+    SuppressibleMsgBox('Code Cascade is already installed for everyone on this PC.' + #13#10#13#10 +
       'To update it, run Setup again and choose "Everyone on this PC". To install it just for you, ' +
       'first uninstall it in Settings > Apps.', mbError, MB_OK, IDOK);
 end;

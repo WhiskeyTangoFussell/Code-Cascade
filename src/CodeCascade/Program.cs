@@ -61,8 +61,8 @@ static int OpenSettings(nint owner)
     var path = Path.Combine(folder, "Settings", "CodeCascadeSettings.exe");
     if (!File.Exists(path))
     {
-        PInvoke.MessageBox((HWND)owner, $"Code-Cascade Settings is missing:\n{path}\n\nReinstall the screen saver to restore it.",
-            "Code-Cascade", MESSAGEBOX_STYLE.MB_ICONERROR);
+        PInvoke.MessageBox((HWND)owner, $"Code Cascade Settings is missing:\n{path}\n\nReinstall the screen saver to restore it.",
+            "Code Cascade", MESSAGEBOX_STYLE.MB_ICONERROR);
         return 1;
     }
     using var process = Process.Start(new ProcessStartInfo(path, owner != 0 ? $"/c:{owner}" : "/c"));

@@ -40,7 +40,7 @@ cd Code-Cascade
 dotnet build                       # debug build of all three projects (no Build Tools needed)
 .\build.ps1                        # Native AOT release builds and the installer → dist\
 .\build.ps1 -Arch arm64            # just one architecture, without the installer
-.\dist\Code-Cascade-1.1.0-setup.exe  # install the build you just made
+.\dist\Code-Cascade-1.1.1-setup.exe  # install the build you just made
 ```
 
 The saver accepts development switches besides Windows' own `/s`, `/p` and `/c`:
@@ -65,7 +65,7 @@ and how much of it was CPU.
 
 | Option | Choices | Default | Effect |
 |---|---|---|---|
-| Theme | **Phosphor**, **Amber**; **Catppuccin**, **Dracula**, **Everforest**, **Gruvbox**, **Monokai**, **Nord**, **Rosé Pine**, **Synthwave**, **Tokyo Night**; **Spectrum (Light)**, **(Vivid)**, **(Wave)**, **(Cycle)**, **(Breathing)**, **(Starlight)**; **Redline**, **Midnight**, **Blackout** | Phosphor | Phosphor (`#00FF40`) and Amber (`#FF8A00`) are single colors, like old monitors. Tokyo Night uses 9 neon colors: pink `#FF9ED8 #FF4FAE #C2187A`, purple `#CDA8FF #A25CFF #6C2BD9`, blue `#8CD5FF #4D8DFF #2A52D6` (light/medium/dark). The eight editor themes use the accent colors of the projects they're named after (Catppuccin is Mocha), listed in `Palette.cs`: light = 30% white, medium = the accent, dark = 65% brightness; Gruvbox has its own bright, neutral and faded shades. Spectrum (Light) (`spectrumLight`) uses 8 hue families at 0°, 30°, 55°, 120°, 185°, 220°, 270° and 315° (red → magenta), softened toward pastel: light = 60% white, medium = 40% white, dark = 25% white at 75% brightness. Spectrum (Vivid) (`spectrumVivid`) uses the same 8 hues at full saturation: light = 20% white, medium = pure hue, dark = 70% brightness. Redline uses 12 colors: pink-red `#FFA8B6 #FF7088 #E04862`, dark red `#D8262E #AA1520 #7A0C14`, grey `#C8C8C8 #A6A6A6 #868686`, white `#FFFFFF #F0F0F0 #DCDCDC`. Midnight uses 12 barely visible colors: grey `#3A3A3A #2C2C2C #1F1F1F`, blue `#1C2A4A #142038 #0D1628`, indigo `#22205A #191744 #100F2E`, violet `#2E1C4A #221438 #170D28`, with dim `#4A4A5E` heads instead of white so nothing stands out. Blackout uses 9 colors just above the black background: black `#1A1A1A #141414 #0E0E0E`, charcoal `#262626 #1F1F1F #181818`, dark grey `#333333 #2A2A2A #212121`, with plain grey `#404040` heads. Spectrum (Wave) (`spectrumWave`) spreads the spectrum across the columns and drifts it left, once around every 25 s; Spectrum (Cycle) (`spectrumCycle`) shows one hue on the whole screen, at the same rate; Spectrum (Breathing) (`spectrumBreathing`) fades the whole screen out and in every 6 s, with a new hue each time; Spectrum (Starlight) (`spectrumStarlight`) gives each stream its own hue and a twinkle every 2–4 s. |
+| Theme | **Phosphor**, **Amber**; **Redline**, **Midnight**, **Blackout**; **Catppuccin**, **Dracula**, **Everforest**, **Gruvbox**, **Monokai**, **Nord**, **Rosé Pine**, **Synthwave**, **Tokyo Night**; **Spectrum (Light)**, **(Vivid)**, **(Wave)**, **(Cycle)**, **(Breathing)**, **(Starlight)** | Phosphor | Phosphor (`#00FF40`) and Amber (`#FF8A00`) are single colors, like old monitors. Tokyo Night uses 9 neon colors: pink `#FF9ED8 #FF4FAE #C2187A`, purple `#CDA8FF #A25CFF #6C2BD9`, blue `#8CD5FF #4D8DFF #2A52D6` (light/medium/dark). The eight editor themes use the accent colors of the projects they're named after (Catppuccin is Mocha), listed in `Palette.cs`: light = 30% white, medium = the accent, dark = 65% brightness; Gruvbox has its own bright, neutral and faded shades. Spectrum (Light) (`spectrumLight`) uses 8 hue families at 0°, 30°, 55°, 120°, 185°, 220°, 270° and 315° (red → magenta), softened toward pastel: light = 60% white, medium = 40% white, dark = 25% white at 75% brightness. Spectrum (Vivid) (`spectrumVivid`) uses the same 8 hues at full saturation: light = 20% white, medium = pure hue, dark = 70% brightness. Redline uses 12 colors: pink-red `#FFA8B6 #FF7088 #E04862`, dark red `#D8262E #AA1520 #7A0C14`, grey `#C8C8C8 #A6A6A6 #868686`, white `#FFFFFF #F0F0F0 #DCDCDC`. Midnight uses 12 barely visible colors: grey `#3A3A3A #2C2C2C #1F1F1F`, blue `#1C2A4A #142038 #0D1628`, indigo `#22205A #191744 #100F2E`, violet `#2E1C4A #221438 #170D28`, with dim `#4A4A5E` heads instead of white so nothing stands out. Blackout uses 9 colors just above the black background: black `#1A1A1A #141414 #0E0E0E`, charcoal `#262626 #1F1F1F #181818`, dark grey `#333333 #2A2A2A #212121`, with plain grey `#404040` heads. Spectrum (Wave) (`spectrumWave`) spreads the spectrum across the columns and drifts it left, once around every 25 s; Spectrum (Cycle) (`spectrumCycle`) shows one hue on the whole screen, at the same rate; Spectrum (Breathing) (`spectrumBreathing`) fades the whole screen out and in every 6 s, with a new hue each time; Spectrum (Starlight) (`spectrumStarlight`) gives each stream its own hue and a twinkle every 2–4 s. |
 | Characters | Alphanumeric · Hexadecimal · Binary · Unicode · Katakana · Everything | Alphanumeric | **Alphanumeric** (`alphanumeric`) is `A–Z 0–9`. **Hexadecimal** (`hex`) is `0–9 A–F`; **Binary** (`binary`) is `0 1`. **Unicode** (`unicode`) mixes ~600 standalone letters from Latin (accented), Greek, Cyrillic, Hebrew, Arabic, Armenian, Georgian and Runic with katakana and digits; combining marks are excluded by Unicode category. **Katakana** (`katakana`) is the half-width forms U+FF66–FF9D only, each either way round. **Everything** (`everything`) is katakana both ways, `A–Z`, `0–9`, the symbols `:."=*+-<>\|¦` and Unicode's world letters. |
 | Size | 1–5 | 3 | Glyph size: 12, 14, 16, 18 or 20 DIPs (1/96 inch; saved as that number), scaled to each monitor's DPI. The Screen Saver Settings thumbnail scales it down to fit. |
 | Speed | 1–4 | 4 | Head speed = `3 × (40/3)^((speed−1)/9)` rows/sec: 3, 4, 5.3 or 7.1. |
@@ -369,7 +369,7 @@ Windows 7.
 
 ## Releasing
 
-Run `.\build.ps1`, tag the commit `windows-v<major.minor>`, and attach the setup.exe
+Run `.\build.ps1`, tag the commit `windows-v<version>`, and attach the setup.exe
 from `dist\` to a GitHub release of that tag. `install.ps1` finds releases by the
 `windows-` prefix, which leaves room for other systems in the same repository.
 
@@ -413,6 +413,11 @@ Builds are unsigned for now. The plan, decided 2026-11-03:
 - [ ] Unit tests for `RainSimulation`.
 
 ## Changelog
+
+### 1.1.1 — unreleased
+
+- Redline, Midnight and Blackout move up the theme list, after Amber; the Spectrum themes are last.
+- The Settings window, the installer and the Apps list say "Code Cascade", without the hyphen.
 
 ### 1.1.0 — 2026-12-25
 

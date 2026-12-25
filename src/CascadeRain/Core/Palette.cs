@@ -77,14 +77,13 @@ public enum RainbowEffect
     Starlight,
 }
 
-/// The rain color palette, in menu order: monitors, editor themes, spectrums,
-/// dark. Raw values are persisted, so don't rename cases.
+/// The rain color palette, in menu order: monitors, dark, editor themes,
+/// spectrums. Raw values are persisted, so don't rename cases.
 public enum RainTheme
 {
-    Phosphor, Amber,
+    Phosphor, Amber, Redline, Midnight, Blackout,
     Catppuccin, Dracula, Everforest, Gruvbox, Monokai, Nord, RosePine, Synthwave, TokyoNight,
     SpectrumLight, SpectrumVivid, SpectrumWave, SpectrumCycle, SpectrumBreathing, SpectrumStarlight,
-    Redline, Midnight, Blackout,
 }
 
 public static class RainThemes

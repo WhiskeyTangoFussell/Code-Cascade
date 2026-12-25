@@ -3,7 +3,7 @@
     x:Class="CodeCascade.SettingsApp.MainWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    Title="Code-Cascade Settings">
+    Title="Code Cascade Settings">
     <Window.SystemBackdrop>
         <MicaBackdrop />
     </Window.SystemBackdrop>
@@ -15,7 +15,7 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <TitleBar x:Name="AppTitleBar" Title="Code-Cascade Settings" />
+        <TitleBar x:Name="AppTitleBar" Title="Code Cascade Settings" />
 
         <Grid Grid.Row="1" Padding="24,8,24,0" RowSpacing="16">
             <Grid.RowDefinitions>

@@ -104,7 +104,7 @@ internal static unsafe class Saver
 
     private static HWND Open(WINDOW_EX_STYLE exStyle, WINDOW_STYLE style, RECT rect, HWND parent, float fontScale)
     {
-        var hwnd = PInvoke.CreateWindowEx(exStyle, ClassName, "Code-Cascade", style,
+        var hwnd = PInvoke.CreateWindowEx(exStyle, ClassName, "Code Cascade", style,
             rect.left, rect.top, rect.right - rect.left, rect.bottom - rect.top, parent, HMENU.Null, HINSTANCE.Null, null);
         if (hwnd.IsNull) throw new System.ComponentModel.Win32Exception();
         PInvoke.GetClientRect(hwnd, out var client);

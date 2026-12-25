@@ -22,17 +22,17 @@ flickering across every monitor. A fast, native screen saver for Windows on Inte
 
 ## Install
 
-1. Download **Code-Cascade-1.1.0-setup.exe** from the
-   [Windows 1.1 release](https://github.com/WhiskeyTangoFussell/Code-Cascade/releases/tag/windows-v1.1).
+1. Download **Code-Cascade-1.1.1-setup.exe** from the
+   [Windows 1.1.1 release](https://github.com/WhiskeyTangoFussell/Code-Cascade/releases/tag/windows-v1.1.1).
    The one installer covers both x64 and Arm64.
 2. Run it. It isn't code-signed yet, so Windows may show "Windows protected your PC":
    click **More info → Run anyway**.
 3. Choose who it's for:
-   - **Everyone on this PC** (recommended) needs an administrator's approval. Code-Cascade
+   - **Everyone on this PC** (recommended) needs an administrator's approval. Code Cascade
      stays in Windows' screen saver list even while another screen saver is selected.
    - **Just me** needs no approval, but Windows only lists it while it's selected.
 
-That's it: Code-Cascade is now your screen saver. It needs 64-bit Windows 10 (version 1809 or
+That's it: Code Cascade is now your screen saver. It needs 64-bit Windows 10 (version 1809 or
 later) or Windows 11.
 
 To update, or to switch from **Just me** to **Everyone**, run the installer again.
@@ -58,7 +58,7 @@ Open **Settings → Personalization → Lock screen → Screen saver**, then cli
 
 | Option | Choices |
 |---|---|
-| **Theme** | Phosphor, Amber, Catppuccin, Dracula, Everforest, Gruvbox, Monokai, Nord, Rosé Pine, Synthwave, Tokyo Night, Spectrum (Light, Vivid, Wave, Cycle, Breathing or Starlight), Redline, Midnight, Blackout |
+| **Theme** | Phosphor, Amber, Redline, Midnight, Blackout, Catppuccin, Dracula, Everforest, Gruvbox, Monokai, Nord, Rosé Pine, Synthwave, Tokyo Night, Spectrum (Light, Vivid, Wave, Cycle, Breathing or Starlight) |
 | **Characters** | Alphanumeric, Hexadecimal, Binary, Unicode, Katakana, Everything |
 | **Size** | 1–5, small to large |
 | **Speed** | 1–4, slow to fast |
@@ -70,8 +70,8 @@ Open **Settings → Personalization → Lock screen → Screen saver**, then cli
 | Problem | Fix |
 |---|---|
 | Code Cascade isn't in the screen saver list | Run the installer again and choose **Everyone on this PC**. Windows only lists a **Just me** install while it's selected. |
-| "Code-Cascade Settings is missing" | Run the installer again to restore the missing files. |
-| "An Application Control policy has blocked this file" | Smart App Control blocks unsigned apps it doesn't recognize, so Code-Cascade may not run while it's on. |
+| "Code Cascade Settings is missing" | Run the installer again to restore the missing files. |
+| "An Application Control policy has blocked this file" | Smart App Control blocks unsigned apps it doesn't recognize, so Code Cascade may not run while it's on. |
 | Black screen, no rain | Update your graphics driver. |
 
 ## Development
