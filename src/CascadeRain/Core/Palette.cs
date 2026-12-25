@@ -77,11 +77,11 @@ public enum RainbowEffect
     Starlight,
 }
 
-/// The rain color palette, in menu order: green, editor themes, spectrums,
+/// The rain color palette, in menu order: monitors, editor themes, spectrums,
 /// dark. Raw values are persisted, so don't rename cases.
 public enum RainTheme
 {
-    Phosphor,
+    Phosphor, Amber,
     Catppuccin, Dracula, Everforest, Gruvbox, Monokai, Nord, RosePine, Synthwave, TokyoNight,
     SpectrumLight, SpectrumVivid, SpectrumWave, SpectrumCycle, SpectrumBreathing, SpectrumStarlight,
     Redline, Midnight, Blackout,
@@ -118,6 +118,7 @@ public static class RainThemes
 
     public static ColorScheme Scheme(this RainTheme color) => color switch
     {
+        RainTheme.Amber => new ColorScheme.Solid(Rgb.Hex(0xFF8A00)),
         RainTheme.TokyoNight => new ColorScheme.Families(TokyoNightNeon),
         RainTheme.Dracula => Accents(0xFF79C6, 0xBD93F9, 0x8BE9FD, 0x50FA7B),               // pink, purple, cyan, green
         RainTheme.Catppuccin => Accents(0xFAB387, 0xF5C2E7, 0xCBA6F7, 0x89B4FA, 0x94E2D5),  // Mocha: peach, pink, mauve, blue, teal

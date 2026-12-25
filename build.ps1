@@ -22,6 +22,21 @@ $ErrorActionPreference = 'Stop'
 # name; the Build Tools installer doesn't put it on PATH.
 $env:Path = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer;$env:Path"
 
+Add-Type -Namespace Win32 -Name Resources -MemberDefinition @'
+[DllImport("kernel32.dll", CharSet = CharSet.Unicode)] public static extern System.IntPtr BeginUpdateResource(string file, bool deleteExisting);
+[DllImport("kernel32.dll")] public static extern bool UpdateResource(System.IntPtr update, System.IntPtr type, System.IntPtr name, ushort language, byte[] data, int size);
+[DllImport("kernel32.dll")] public static extern bool EndUpdateResource(System.IntPtr update, bool discard);
+'@
+# Windows lists a screen saver by string resource 1, or by its file name without one.
+# A title keeps the space out of the path, which some screen saver code mishandles.
+function Set-SaverTitle([string] $file, [string] $title) {
+    # A string table holds 16 strings, each a UTF-16 length and its characters; ours is the second.
+    $table = [byte[]](0, 0, $title.Length, 0) + [Text.Encoding]::Unicode.GetBytes($title) + [byte[]]::new(28)
+    $update = [Win32.Resources]::BeginUpdateResource($file, $false)
+    $ok = [Win32.Resources]::UpdateResource($update, 6, 1, 1033, $table, $table.Length)   # RT_STRING, en-US
+    if (-not ([Win32.Resources]::EndUpdateResource($update, $false) -and $ok)) { throw "Setting the title of $file failed." }
+}
+
 $version = ([xml](Get-Content "$PSScriptRoot\Directory.Build.props")).Project.PropertyGroup.Version
 $dist = "$PSScriptRoot\dist"
 
@@ -36,6 +51,7 @@ foreach ($a in $Arch) {
 
     # Windows only treats it as a screen saver with the .scr extension.
     Move-Item "$out\CodeCascade.exe" "$out\Code-Cascade.scr" -Force
+    Set-SaverTitle "$out\Code-Cascade.scr" 'Code Cascade'
     Copy-Item "$PSScriptRoot\LICENSE" $out
     Copy-Item "$PSScriptRoot\assets\fonts\OFL.txt" "$out\Font-LICENSE.txt"
 

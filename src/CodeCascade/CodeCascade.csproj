@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- Code-Cascade.scr: the screen saver itself. Published as CodeCascade.exe and
-       renamed by build.ps1; Windows lists it by file name as "Code-Cascade". -->
+       renamed by build.ps1, which also sets the "Code Cascade" title Windows lists. -->
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
