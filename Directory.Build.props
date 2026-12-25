@@ -1,0 +1,29 @@
+<Project>
+  <!-- Shared by every project. Per-project files only add what differs. -->
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+    <Authors>WhiskeyTangoFussell</Authors>
+    <Copyright>Copyright © 2026 WhiskeyTangoFussell</Copyright>
+
+    <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
+    <Platforms>x64;ARM64</Platforms>
+
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- Everything targets Windows 10 1809+, but plain net10.0-windows can only
+         declare Windows 7, which makes every DirectWrite 3 call a false alarm. -->
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+
+    <!-- Native AOT: one self-contained native binary per architecture, no JIT,
+         no runtime install, and only the framework code actually used. -->
+    <IsAotCompatible>true</IsAotCompatible>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <UseSystemResourceKeys>true</UseSystemResourceKeys>
+    <EventSourceSupport>false</EventSourceSupport>
+    <StackTraceSupport>false</StackTraceSupport>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+  </PropertyGroup>
+</Project>

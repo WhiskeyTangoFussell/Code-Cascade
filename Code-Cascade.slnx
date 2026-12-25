@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CascadeRain/CascadeRain.csproj" />
+    <Project Path="src/CodeCascade/CodeCascade.csproj" />
+    <Project Path="src/CodeCascadeSettings/CodeCascadeSettings.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The Settings window (WinUI 3), launched by Code-Cascade.scr for /c. Unpackaged
+       and self-contained: the Windows App SDK runtime ships alongside it, so
+       nothing needs installing. Only this app loads it; the saver never does. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">win-$([System.Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture.ToString().ToLowerInvariant())</RuntimeIdentifier>
+    <RootNamespace>CodeCascade.SettingsApp</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon Condition="Exists('..\..\assets\Code-Cascade.ico')">..\..\assets\Code-Cascade.ico</ApplicationIcon>
+    <UseWinUI>true</UseWinUI>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <!-- Unpackaged, but this is what puts the compiled XAML (CodeCascadeSettings.pri) in the publish output. -->
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <PublishAot>true</PublishAot>
+    <OptimizationPreference>Size</OptimizationPreference>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Just WinUI, not the Microsoft.WindowsAppSDK metapackage, which also
+         pulls in the AI, ML and widget runtimes. -->
+    <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.6.5" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.2957" />
+    <ProjectReference Include="..\CascadeRain\CascadeRain.csproj" />
+  </ItemGroup>
+
+  <!-- The runtime ships WinUI's own strings in 88 languages and the WebView2
+       loader; this English-only app with no web view needs neither. -->
+  <Target Name="TrimPublishedRuntime" AfterTargets="Publish">
+    <ItemGroup>
+      <_UnusedLocale Include="$([System.IO.Directory]::GetDirectories('$(PublishDir)'))" Exclude="$(PublishDir)en-us" />
+      <_UnusedFile Include="$(PublishDir)WebView2Loader.dll;$(PublishDir)Microsoft.Web.WebView2.*.dll" />
+    </ItemGroup>
+    <RemoveDir Directories="@(_UnusedLocale)" />
+    <Delete Files="@(_UnusedFile)" />
+  </Target>
+</Project>
