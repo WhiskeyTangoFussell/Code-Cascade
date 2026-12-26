@@ -75,6 +75,7 @@ Filename: "{sys}\control.exe"; Parameters: "desk.cpl,,@screensaver"; Description
 
 [Code]
 const
+  OptionsKey = 'Software\WhiskeyTangoFussell\Code-Cascade';
   UninstallKey = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{#Id}_is1';
   SPI_SETSCREENSAVEACTIVE = $0011;
   SPIF_UPDATE_AND_BROADCAST = $03;
@@ -119,11 +120,21 @@ var
   ExitCode: Integer;
 begin
   Result := '';
-  { Moving to an install for everyone: remove this user's own copy first. Their options stay. }
+  { Moving to an install for everyone: remove this user's own copy first, but not their options. }
   if IsAdminInstallMode and RegQueryStringValue(HKCU, UninstallKey, 'UninstallString', Uninstaller) then
-    if not ExecAsOriginalUser(RemoveQuotes(Uninstaller), '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART', '',
+    if not ExecAsOriginalUser(RemoveQuotes(Uninstaller), '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /KEEPOPTIONS', '',
         SW_HIDE, ewWaitUntilTerminated, ExitCode) or (ExitCode <> 0) then
       Result := 'The copy installed just for you could not be removed. Uninstall it in Settings > Apps, then run Setup again.';
+end;
+
+function KeepOptions: Boolean;
+var
+  I: Integer;
+begin
+  Result := False;
+  for I := 1 to ParamCount do
+    if CompareText(ParamStr(I), '/KEEPOPTIONS') = 0 then
+      Result := True;
 end;
 
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
@@ -131,6 +142,7 @@ var
   Current: String;
 begin
   if CurUninstallStep = usUninstall then
+  begin
     { Only clear the screen saver if it is still ours. }
     if RegQueryStringValue(HKCU, 'Control Panel\Desktop', 'SCRNSAVE.EXE', Current)
        and (CompareText(Current, SaverDir('') + '\Code-Cascade.scr') = 0) then
@@ -138,4 +150,10 @@ begin
       RegDeleteValue(HKCU, 'Control Panel\Desktop', 'SCRNSAVE.EXE');
       SystemParametersInfo(SPI_SETSCREENSAVEACTIVE, 0, 0, SPIF_UPDATE_AND_BROADCAST);
     end;
+    if not KeepOptions then
+    begin
+      RegDeleteKeyIncludingSubkeys(HKCU, OptionsKey);
+      RegDeleteKeyIfEmpty(HKCU, ExtractFileDir(OptionsKey));
+    end;
+  end;
 end;

@@ -330,6 +330,8 @@ settings, about 0.4 ms of that CPU.
   administrator's. Other users of the PC pick it from the list. An unattended install
   (`/VERYSILENT`, as the Microsoft Store runs it) skips this unless Code Cascade was already
   selected, since Store policy 10.2.8 wants the user's consent.
+- **Uninstalling** deletes the options of whoever uninstalls it. Moving from one user to
+  everyone runs the old uninstaller with `/KEEPOPTIONS`, which leaves them.
 - **GPU loss:** if a driver update or TDR removes the device, every window is
   rebuilt on a new one and the rain carries on.
 - **Frame pacing:** a high-resolution waitable timer (Windows 10 1803+; a regular
@@ -404,6 +406,9 @@ Builds are unsigned for now. The plan, decided 2026-11-03:
     and identity checks take a few business days. Signing uses the Artifact Signing
     Client Tools (`winget install -e --id Microsoft.Azure.ArtifactSigningClientTools`)
     or the `azure/trusted-signing-action` GitHub Action.
+    **Check with Store support before paying:** Microsoft says these certificate authorities
+    are no longer in its Trusted Root Program (Windows still trusts them), and the Store
+    asks for one that is.
 - **What signing changes:** a trusted signature satisfies Smart App Control. It softens
   but doesn't remove SmartScreen's warning on a new app; reputation builds across
   releases signed under the same identity. It also makes Defender false positives less
@@ -437,14 +442,12 @@ System32 or change the real `SCRNSAVE.EXE` value. Requirements (Store policies 7
 
 ## Changelog
 
-### Unreleased
-
-- Unattended installs no longer change the selected screen saver, except when updating.
-
 ### 1.1.1 — 2026-12-25
 
 - Redline, Midnight and Blackout move up the theme list, after Amber; the Spectrum themes are last.
 - The Settings window, the installer and the Apps list say "Code Cascade", without the hyphen.
+- Unattended installs no longer change the selected screen saver, except when updating.
+- Uninstalling deletes the saved options.
 
 ### 1.1.0 — 2026-12-25
 

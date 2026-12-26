@@ -23,8 +23,9 @@ only so that it can close. None of this is recorded.
 
 ## Removing it
 
-Uninstall Code Cascade in **Settings → Apps**. Your options stay in the registry in case
-you install it again; to remove them too, delete the registry key above.
+Uninstall Code Cascade in **Settings → Apps**. That deletes your options too. If several
+people use the PC, only the options of the person who uninstalls it are deleted; anyone else
+can delete the registry key above.
 
 ## Other services
 
