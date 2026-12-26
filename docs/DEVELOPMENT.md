@@ -125,6 +125,8 @@ Code-Cascade/
 ├── README.md                    ← for users: what it is, installing, options
 ├── docs/DEVELOPMENT.md          ← project reference (this file)
 ├── CLAUDE.md                    ← short pointer for AI-assisted sessions
+├── PRIVACY.md                   ← privacy policy, linked from the Store listing
+├── store/                       ← Microsoft Store listing text and images
 ├── LICENSE                      ← GPL-3.0
 ├── Directory.Build.props        ← settings shared by all projects (version, AOT, analyzers)
 ├── Code-Cascade.slnx
@@ -421,7 +423,8 @@ System32 or change the real `SCRNSAVE.EXE` value. Requirements (Store policies 7
   uninstaller lack one; the 57 bundled libraries are already signed.
 - A silent install: `/VERYSILENT /ALLUSERS /SUPPRESSMSGBOXES /NORESTART`.
 - A download URL per version whose file never changes: the GitHub release asset.
-- A privacy policy URL, required of all Win32 products.
+- A privacy policy URL, required of all Win32 products: `PRIVACY.md`.
+- The listing itself: `store/listing.md` and `store/images/`.
 - No change to the user's settings without consent.
 
 ## Roadmap

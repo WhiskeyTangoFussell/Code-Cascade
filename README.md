@@ -88,6 +88,11 @@ dotnet build
 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) covers release builds, the architecture, how the
 rain works and the changelog.
 
+## Privacy
+
+Code Cascade collects nothing and never connects to the internet. See the
+[privacy policy](PRIVACY.md).
+
 ## License
 
 [GPL-3.0](LICENSE). Copyright © 2026 WhiskeyTangoFussell.
