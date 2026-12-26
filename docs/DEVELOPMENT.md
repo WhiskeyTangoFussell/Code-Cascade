@@ -15,6 +15,7 @@ How the screen saver is built and how it works. For installing and using it, see
 - [Conventions](#conventions)
 - [Releasing](#releasing)
 - [Code signing](#code-signing)
+- [Microsoft Store](#microsoft-store)
 - [Roadmap](#roadmap)
 - [Changelog](#changelog)
 
@@ -324,7 +325,9 @@ settings, about 0.4 ms of that CPU.
 - **Activation (`/activate`):** the saver selects itself in
   `HKCU\Control Panel\Desktop\SCRNSAVE.EXE` and sets a 10-minute wait if there is none.
   Setup runs it as the person who started Setup, whose registry may not be the approving
-  administrator's. Other users of the PC pick it from the list.
+  administrator's. Other users of the PC pick it from the list. An unattended install
+  (`/VERYSILENT`, as the Microsoft Store runs it) skips this unless Code Cascade was already
+  selected, since Store policy 10.2.8 wants the user's consent.
 - **GPU loss:** if a driver update or TDR removes the device, every window is
   rebuilt on a new one and the rain carries on.
 - **Frame pacing:** a high-resolution waitable timer (Windows 10 1803+; a regular
@@ -391,7 +394,9 @@ Builds are unsigned for now. The plan, decided 2026-11-03:
   - **SignPath Foundation**: free for open-source projects (GPL-3.0 qualifies). The
     project must be public on GitHub, releases must be built by GitHub Actions, and
     SignPath has to approve the project. Users see "SignPath Foundation" as the
-    publisher. Check their current terms before applying.
+    publisher. Terms read 2026-12-25: programs need "a certain verifiable reputation", no
+    proprietary components (the bundled Windows App SDK may count) and a "Code signing
+    policy" section in the README. A new project is likely to be turned down.
   - **Azure Artifact Signing** (formerly Trusted Signing): about $9.99/month (Basic),
     with your own verified name as publisher. Individuals must be in the USA or Canada,
     and identity checks take a few business days. Signing uses the Artifact Signing
@@ -405,14 +410,33 @@ Builds are unsigned for now. The plan, decided 2026-11-03:
   `build.ps1` before packing, then the setup.exe (Inno Setup `SignTool=`). Microsoft
   already signs the bundled Windows App SDK DLLs.
 
+## Microsoft Store
+
+Plan: submit setup.exe as an "EXE or MSI app", not an MSIX. An MSIX can't put a saver in
+System32 or change the real `SCRNSAVE.EXE` value. Requirements (Store policies 7.20,
+10.2.8 and 10.2.9):
+
+- The installer and every program in it signed with a certificate from Microsoft's trusted
+  root program. Only `Code-Cascade.scr`, `CodeCascadeSettings.exe`, setup.exe and its
+  uninstaller lack one; the 57 bundled libraries are already signed.
+- A silent install: `/VERYSILENT /ALLUSERS /SUPPRESSMSGBOXES /NORESTART`.
+- A download URL per version whose file never changes: the GitHub release asset.
+- A privacy policy URL, required of all Win32 products.
+- No change to the user's settings without consent.
+
 ## Roadmap
 
+- [ ] Microsoft Store listing (see above); waiting on code signing.
 - [ ] Code-signed release builds (SignPath Foundation or Artifact Signing; see Code signing).
 - [ ] winget package.
 - [ ] macOS version.
 - [ ] Unit tests for `RainSimulation`.
 
 ## Changelog
+
+### Unreleased
+
+- Unattended installs no longer change the selected screen saver, except when updating.
 
 ### 1.1.1 — 2026-12-25
 

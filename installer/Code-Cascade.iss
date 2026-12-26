@@ -10,7 +10,8 @@
 ;   Just me     Everything in %LOCALAPPDATA%\Programs\Code-Cascade, with no
 ;               administrator rights.
 ;
-; Unattended: /VERYSILENT with /ALLUSERS or /CURRENTUSER.
+; Unattended: /VERYSILENT with /ALLUSERS or /CURRENTUSER. Nobody is there to agree to
+; a new screen saver, so it's only selected if it already was.
 
 #ifndef Version
   #error Pass /DVersion=x.y.z (build.ps1 does).
@@ -69,7 +70,7 @@ Type: filesandordirs; Name: "{app}\Settings"
 Type: filesandordirs; Name: "{app}"
 
 [Run]
-Filename: "{code:SaverDir}\Code-Cascade.scr"; Parameters: "/activate"; Flags: runasoriginaluser
+Filename: "{code:SaverDir}\Code-Cascade.scr"; Parameters: "/activate"; Flags: runasoriginaluser; Check: ShouldActivate
 Filename: "{sys}\control.exe"; Parameters: "desk.cpl,,@screensaver"; Description: "Open screen saver settings"; Flags: postinstall nowait skipifsilent runasoriginaluser
 
 [Code]
@@ -77,6 +78,9 @@ const
   UninstallKey = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{#Id}_is1';
   SPI_SETSCREENSAVEACTIVE = $0011;
   SPIF_UPDATE_AND_BROADCAST = $03;
+
+var
+  WasActive: Boolean;
 
 function SystemParametersInfo(Action, Param: Cardinal; Value: Integer; Flags: Cardinal): BOOL;
   external 'SystemParametersInfoW@user32.dll stdcall';
@@ -89,8 +93,18 @@ begin
     Result := ExpandConstant('{app}');
 end;
 
-function InitializeSetup: Boolean;
+function ShouldActivate: Boolean;
 begin
+  Result := WasActive or not WizardSilent;
+end;
+
+function InitializeSetup: Boolean;
+var
+  Current: String;
+begin
+  { Asked now, because replacing a copy installed just for this user deselects it. }
+  WasActive := RegQueryStringValue(HKCU, 'Control Panel\Desktop', 'SCRNSAVE.EXE', Current)
+    and (CompareText(ExtractFileName(Current), 'Code-Cascade.scr') = 0);
   { Two copies would show up twice, and removing the shared one takes an administrator. }
   Result := IsAdminInstallMode or not RegKeyExists(HKLM64, UninstallKey);
   if not Result then
